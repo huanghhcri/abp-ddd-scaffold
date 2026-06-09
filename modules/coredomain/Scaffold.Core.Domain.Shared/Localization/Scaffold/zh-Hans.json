@@ -1,0 +1,24 @@
+{
+  "culture": "zh-Hans",
+  "texts": {
+    "Menu:Home": "首页",
+    "Welcome": "欢迎",
+    "Permission:Scaffold": "脚手架模块",
+    "Permission:Menu": "菜单",
+    "Permission:DataDictionary": "数据字典",
+    "Permission:DataDictionary.Create": "新增",
+    "Permission:DataDictionary.Update": "修改",
+    "Permission:DataDictionary.Delete": "删除",
+    "Permission:Order": "订单管理",
+    "Permission:Order.Create": "新增订单",
+    "Permission:Order.Update": "修改订单",
+    "Permission:Order.Delete": "删除订单",
+    "Permission:Order.Export": "导出订单",
+    "DisplayName:Name": "名称",
+    "DisplayName:Code": "编码",
+    "DisplayName:Description": "描述",
+    "DisplayName:OrderNo": "订单编号",
+    "DisplayName:Amount": "金额",
+    "DisplayName:Status": "状态"
+  }
+}

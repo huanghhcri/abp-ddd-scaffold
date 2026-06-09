@@ -1,0 +1,38 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+*.nupkg
+*.snupkg
+
+## Visual Studio
+.vs/
+*.sln.docstates
+
+## Rider
+.idea/
+
+## Build
+[Dd]ebug/
+[Rr]elease/
+LocalNuget/
+
+## Logs
+Logs/
+*.log
+
+## User-specific
+appsettings.Development.json
+appsettings.Local.json
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Modules plugin folder
+services/**/Modules/

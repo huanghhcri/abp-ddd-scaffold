@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\..\common.props" />
+
+  <PropertyGroup>
+    <TargetFramework>net5.0</TargetFramework>
+    <RootNamespace>Scaffold.Order</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Scaffold.Core.Application\Scaffold.Core.Application.csproj" />
+    <ProjectReference Include="..\Scaffold.Order.HttpApi\Scaffold.Order.HttpApi.csproj" />
+  </ItemGroup>
+
+</Project>

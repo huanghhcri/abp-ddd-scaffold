@@ -1,0 +1,24 @@
+{
+  "culture": "en",
+  "texts": {
+    "Menu:Home": "Home",
+    "Welcome": "Welcome",
+    "Permission:Scaffold": "Scaffold Module",
+    "Permission:Menu": "Menu",
+    "Permission:DataDictionary": "Data Dictionary",
+    "Permission:DataDictionary.Create": "Create",
+    "Permission:DataDictionary.Update": "Update",
+    "Permission:DataDictionary.Delete": "Delete",
+    "Permission:Order": "Order Management",
+    "Permission:Order.Create": "Create Order",
+    "Permission:Order.Update": "Update Order",
+    "Permission:Order.Delete": "Delete Order",
+    "Permission:Order.Export": "Export Orders",
+    "DisplayName:Name": "Name",
+    "DisplayName:Code": "Code",
+    "DisplayName:Description": "Description",
+    "DisplayName:OrderNo": "Order No",
+    "DisplayName:Amount": "Amount",
+    "DisplayName:Status": "Status"
+  }
+}
