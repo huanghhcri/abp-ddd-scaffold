@@ -63,10 +63,10 @@ namespace Scaffold.Core.Orders
                 query = query.Where(x => x.Status == status.Value);
             }
 
-            // 排序
+            // 排序（使用 System.Linq.Dynamic.Core 的字符串排序）
             if (!string.IsNullOrWhiteSpace(sorting))
             {
-                query = query.OrderBy(sorting);
+                query = System.Linq.Dynamic.Core.DynamicQueryableExtensions.OrderBy(query, sorting);
             }
             else
             {

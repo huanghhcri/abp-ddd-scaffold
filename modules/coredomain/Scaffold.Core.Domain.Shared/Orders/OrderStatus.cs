@@ -1,7 +1,7 @@
 namespace Scaffold.Core.Orders
 {
     /// <summary>
-    /// 订单状态枚举
+    /// 订单状态枚举（Domain.Shared 层，所有层共享）
     /// </summary>
     public enum OrderStatus
     {

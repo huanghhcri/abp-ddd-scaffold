@@ -1,6 +1,7 @@
 using AutoMapper;
 using Scaffold.Core.BaseData;
 using Scaffold.Core.Orders;
+using Scaffold.Core.Orders.Dbo;
 using Scaffold.Core.Orders.Dtos;
 
 namespace Scaffold.Core

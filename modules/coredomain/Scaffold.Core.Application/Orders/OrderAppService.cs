@@ -1,6 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
+using Scaffold.Core.Permissions;
 using Scaffold.Core.Orders.Dbo;
 using Scaffold.Core.Orders.Dtos;
 using Volo.Abp;

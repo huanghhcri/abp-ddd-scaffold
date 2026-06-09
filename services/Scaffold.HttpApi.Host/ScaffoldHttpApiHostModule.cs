@@ -1,15 +1,15 @@
-using System.IO;
-using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Scaffold.Core.EntityFrameworkCore;
+using Scaffold.Order;
 using Volo.Abp;
+using Volo.Abp.AspNetCore.Mvc.UI.MultiTenancy;
 using Volo.Abp.Autofac;
 using Volo.Abp.EntityFrameworkCore;
 using Volo.Abp.EntityFrameworkCore.MySQL;
 using Volo.Abp.Modularity;
-using Volo.Abp.Modularity.PlugIns;
 using Volo.Abp.Swashbuckle;
-using Volo.Abp.IO;
+using Volo.Abp.AspNetCore.Authentication.JwtBearer;
 
 namespace Scaffold.HttpApi.Host
 {
@@ -18,15 +18,14 @@ namespace Scaffold.HttpApi.Host
         typeof(ScaffoldOrderApplicationModule),
         typeof(AbpEntityFrameworkCoreMySQLModule),
         typeof(AbpAutofacModule),
-        typeof(AbpSwashbuckleModule)
+        typeof(AbpSwashbuckleModule),
+        typeof(AbpAspNetCoreMvcUiMultiTenancyModule),
+        typeof(AbpAspNetCoreAuthenticationJwtBearerModule)
     )]
     public class ScaffoldHttpApiHostModule : AbpModule
     {
         public override void ConfigureServices(ServiceConfigurationContext context)
         {
-            var hostingEnvironment = context.Services.GetHostingEnvironment();
-            var configuration = hostingEnvironment.BuildConfiguration();
-
             // 配置 EF Core 使用 MySQL
             Configure<AbpDbContextOptions>(options =>
             {
@@ -34,7 +33,7 @@ namespace Scaffold.HttpApi.Host
             });
 
             // 配置 Swagger
-            context.Services.AddSwaggerGen(options =>
+            context.Services.AddAbpSwaggerGen(options =>
             {
                 options.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
                 {
@@ -51,9 +50,10 @@ namespace Scaffold.HttpApi.Host
                 options.AddDefaultPolicy(builder =>
                 {
                     builder
-                        .AllowAnyOrigin()
+                        .SetIsOriginAllowed(_ => true)
                         .AllowAnyMethod()
-                        .AllowAnyHeader();
+                        .AllowAnyHeader()
+                        .AllowCredentials();
                 });
             });
         }
@@ -65,7 +65,7 @@ namespace Scaffold.HttpApi.Host
             app.UseRouting();
             app.UseCors();
             app.UseAuthentication();
-            app.UseAuthorization();
+            app.UseAbpRequestLocalization();
 
             // Swagger UI
             app.UseSwagger();

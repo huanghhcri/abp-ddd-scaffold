@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Scaffold.Core.Application\Scaffold.Core.Application.csproj" />
+    <ProjectReference Include="..\..\coredomain\Scaffold.Core.Application\Scaffold.Core.Application.csproj" />
     <ProjectReference Include="..\Scaffold.Order.HttpApi\Scaffold.Order.HttpApi.csproj" />
   </ItemGroup>
 

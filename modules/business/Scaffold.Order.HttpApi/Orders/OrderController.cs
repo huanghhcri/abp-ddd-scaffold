@@ -7,6 +7,7 @@ using Scaffold.Core.Orders;
 using Scaffold.Core.Orders.Dtos;
 using Scaffold.Core.Permissions;
 using Volo.Abp;
+using Volo.Abp.Application.Dtos;
 using Volo.Abp.AspNetCore.Mvc;
 
 namespace Scaffold.Order.Controllers

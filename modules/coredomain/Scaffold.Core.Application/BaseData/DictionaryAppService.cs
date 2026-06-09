@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
+using Scaffold.Core.Permissions;
 using Volo.Abp;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
@@ -80,7 +81,7 @@ namespace Scaffold.Core.BaseData
             var existing = await _repository.GetByCodeAsync(input.Code);
             if (existing != null && existing.Id != input.Id.GetValueOrDefault())
             {
-                throw new UserFriendlyException($"字典编码 "{input.Code}" 已存在");
+                throw new UserFriendlyException($"字典编码 \"{input.Code}\" 已存在");
             }
 
             if (input.Id.HasValue)
